@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<clip xmlns:android="http://schemas.android.com/apk/res/android"
+    android:clipOrientation="vertical"
+    android:gravity="bottom">
+
+    <bitmap
+        android:src="@drawable/body_fill"
+        android:antialias="true"
+        android:gravity="center" />
+</clip>
+
+

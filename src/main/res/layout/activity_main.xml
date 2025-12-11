@@ -1,0 +1,155 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:orientation="vertical"
+    android:padding="20dp"
+    android:background="@color/surface_white"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <LinearLayout
+        android:orientation="horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:layout_marginBottom="16dp"
+        android:gravity="center_vertical"
+        android:background="@color/surface_white">
+
+        <!-- 왼쪽: 몸 이미지 -->
+        <FrameLayout
+            android:id="@+id/bodyContainer"
+            android:layout_width="0dp"
+            android:layout_weight="1"
+            android:layout_height="match_parent">
+
+            <ImageView
+                android:id="@+id/imgBodyFill"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:src="@drawable/clip_body_fill" />
+
+            <ImageView
+                android:id="@+id/imgBodyOutline"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:scaleType="fitCenter"
+                android:src="@drawable/body_outline" />
+        </FrameLayout>
+
+        <!-- 오른쪽: 진행 요약 패널 -->
+        <LinearLayout
+            android:orientation="vertical"
+            android:layout_width="140dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp">
+
+            <TextView
+                android:id="@+id/tvAchievePercent"
+                android:text="0% 달성!"
+                android:textStyle="bold"
+                android:textSize="18sp"
+                android:textColor="@color/text_primary"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+
+            <TextView
+                android:id="@+id/tvVolumeSummary"
+                android:text="0.0L 중 0.0L 마셨어요."
+                android:textSize="14sp"
+                android:textColor="@color/text_primary"
+                android:layout_marginTop="6dp"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"/>
+        </LinearLayout>
+    </LinearLayout>
+
+    <!-- 목표 설정 -->
+    <TextView
+        android:text="하루 목표 물 섭취량 (mL)"
+        android:textColor="@color/text_primary"
+        android:textSize="16sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <EditText
+        android:id="@+id/etGoal"
+        android:hint="예: 2000"
+        android:inputType="number"
+        android:padding="12dp"
+        android:background="@android:color/transparent"
+        android:textColor="@color/text_primary"
+        android:layout_marginTop="8dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnSetGoal"
+        style="@style/Widget.Material3.Button"
+        android:text="목표 설정"
+        app:backgroundTint="@color/sky_pastel"
+        android:textColor="@color/text_primary"
+        android:layout_marginTop="12dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+    <Space
+        android:layout_width="match_parent"
+        android:layout_height="24dp" />
+
+    <!-- 섭취 진행 영역 -->
+    <TextView
+        android:id="@+id/tvProgress"
+        android:text="얼마나 마셨나요? (mL)"
+        android:textColor="@color/text_primary"
+        android:textSize="18sp"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content" />
+
+    <ProgressBar
+        android:id="@+id/progressBar"
+        style="@android:style/Widget.ProgressBar.Horizontal"
+        android:layout_width="match_parent"
+        android:layout_height="8dp"
+        android:layout_marginTop="12dp"
+        android:progress="0"
+        android:max="100"
+        android:progressDrawable="@drawable/progress_bar_style" />
+
+    <SeekBar
+        android:id="@+id/sliderDrink"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:max="3000"
+        android:progress="0"
+        android:thumbTint="@color/sky_pastel_deep"
+        android:progressTint="@color/sky_pastel_deep"
+        android:progressBackgroundTint="@color/sky_track"
+        android:splitTrack="false"/>
+
+    <com.google.android.material.button.MaterialButton
+        android:id="@+id/btnDrink"
+        style="@style/Widget.Material3.Button.TonalButton"
+        android:text="추가하기"
+        app:backgroundTint="@color/sky_pastel"
+        android:textColor="@color/text_primary"
+        android:layout_marginTop="12dp"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content" />
+
+
+    <!-- 오른쪽 하단 알림 설정 버튼 -->
+    <com.google.android.material.floatingactionbutton.FloatingActionButton
+        android:id="@+id/fabSetAlarm"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="end|bottom"
+        android:layout_marginEnd="24dp"
+        android:layout_marginBottom="24dp"
+        android:contentDescription="알림 설정"
+        android:src="@drawable/ic_alarm"
+        android:tint="@android:color/white"
+        app:backgroundTint="@color/sky_pastel_deep" />
+
+</LinearLayout>

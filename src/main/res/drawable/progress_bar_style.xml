@@ -1,0 +1,19 @@
+<layer-list xmlns:android="http://schemas.android.com/apk/res/android">
+    <!-- 트랙 색상 (비활성 부분) -->
+    <item android:id="@android:id/background">
+        <shape>
+            <corners android:radius="8dp" />
+            <solid android:color="@color/sky_track" />
+        </shape>
+    </item>
+
+    <!-- 진행 색상 (활성 부분) -->
+    <item android:id="@android:id/progress">
+        <clip>
+            <shape>
+                <corners android:radius="8dp" />
+                <solid android:color="@color/sky_pastel_deep" />
+            </shape>
+        </clip>
+    </item>
+</layer-list>
